@@ -35,9 +35,9 @@
       "startDate": "2023-09-01",
       "endDate": "2026-06-30",
       "courses": [
-        "OOP Project: Full-stack expense splitter (Spring Boot, JavaFX",
-        "Interpreter with desugarer & type checker in Scala; Ray tracer in C++ with OpenGL",
-        "Quantum Engineering Project: Implemented qkNN in Python (Qiskit) "
+        "<a href=\"https://github.com/Teoneag/Splitty_TU-Delft_OOP-Project\">OOP Project</a>: Full-stack expense splitter (Spring Boot, JavaFX)",
+        "Interpreter with desugarer & type checker in Scala; <a href=\"https://github.com/Teoneag/Cpp-Ray-tracer-Computer-Graphics-project\">Ray tracer</a> in C++ with OpenGL",
+        "Quantum Engineering Project: Implemented qkNN in Python (Qiskit)"
       ]
     }
   ],
@@ -59,7 +59,7 @@
       "summary": "",
       "url": "https://www.ekkie.ai",
       "highlights": [
-        "Rebuilt the dispatcher (1 of 3 products sold to customers) from 0 in Python within the first 2 weeks",
+        "Rebuilt the dispatcher (1 of the 3 products sold to customers) from 0 in Python within the first 2 weeks",
         "Designed & built new labeler & dispatcher (2 of 3 products sold to customers) from 0 in Spring Boot Kotlin in 1 month",
         "Tech stack: Kotlin (Spring Boot), Python (Microsoft Agent Framework), TypeScript (Next.js), Autotask, Topdesk, Azure suite (Graph, SQL, Blob)"
       ]
@@ -221,8 +221,8 @@
   "references": [],
   "meta": {
     "canonical": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/sample.resume.json",
-    "version": "28",
-    "lastModified": "2026-07-05T16:08:15.542Z",
+    "version": "29",
+    "lastModified": "2026-07-25T17:03:48.693Z",
     "theme": "jsonresume-theme-teon-parsable-1"
   }
 }
