@@ -197,13 +197,20 @@
       "name": "Skiing"
     }
   ],
-  "-publications": [
+  "publications": [
+    {
+      "name": "Beyond the Face: A Taxonomy of Situation Context Cues in Audio-Visual Emotion Perception",
+      "publisher": "Bachelor Thesis (BSc), Delft University of Technology (EEMCS)",
+      "releaseDate": "2024-07-01",
+      "url": "https://resolver.tudelft.nl/uuid:afa10467-9437-4b84-bc45-8f735b9883a1",
+      "summary": "Bachelor's Thesis: Established a 3-pillar taxonomy of situation context (Objective Environment, Social Array, Semantic/Narrative Information) through a systematic literature review to structure context-aware affective computing models."
+    },
     {
       "name": "How Expert Consultation Affects Creativity: The Role of Expert Input in Early Stage Innovation",
       "publisher": "CIJ (CERN IdeaSquare Journal of Experimental Innovation)",
       "releaseDate": "2025-12-01",
       "url": "https://e-publishing.cern.ch/index.php/CIJ/article/view/1787",
-      "summary": "I participated in the TU Delft CERN IdeaSquare Summer School as part of my Honours programme, and then I've wrote this paper with my team"
+      "summary": "Co-authored empirical research on expert input in early-stage innovation following participation in the TU Delft CERN IdeaSquare Summer School."
     }
   ],
   "-languages": [

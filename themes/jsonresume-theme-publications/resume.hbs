@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{#if resume.basics.name}}{{resume.basics.name}} &mdash; Publications{{else}}Publications{{/if}}</title>
+  <style>
+    {{{css}}}
+  </style>
+</head>
+<body>
+  <div class="header">
+    {{#if resume.basics.name}}
+      <div class="name">{{resume.basics.name}}</div>
+    {{/if}}
+    <div class="contact-info">
+      {{#if resume.basics.email}}
+        <span><strong>Email:</strong>&nbsp;<a href="mailto:{{resume.basics.email}}">{{resume.basics.email}}</a></span>
+      {{/if}}
+      {{#if resume.basics.phone}}
+        <span><strong>Phone:</strong>&nbsp;{{resume.basics.phone}}</span>
+      {{/if}}
+      {{#if resume.basics.location}}
+        <span><strong>Location:</strong>&nbsp;{{#if resume.basics.location.city}}{{resume.basics.location.city}}, {{/if}}{{#if resume.basics.location.countryCode}}{{resume.basics.location.countryCode}}{{/if}}</span>
+      {{/if}}
+      {{#each resume.basics.profiles}}
+        {{#if url}}
+          <span><strong>{{network}}:</strong>&nbsp;<a href="{{url}}">{{url}}</a></span>
+        {{/if}}
+      {{/each}}
+    </div>
+  </div>
+
+  <div class="section-title">PUBLICATIONS</div>
+
+  <div class="publications-list">
+    {{#each resume.publications}}
+      <div class="publication-item">
+        <div class="publication-header">
+          <div class="publication-title">
+            {{#if url}}
+              <a href="{{url}}" target="_blank" rel="noopener noreferrer">{{name}}</a>
+            {{else}}{{#if website}}
+              <a href="{{website}}" target="_blank" rel="noopener noreferrer">{{name}}</a>
+            {{else}}
+              {{name}}
+            {{/if}}{{/if}}
+          </div>
+          {{#if releaseDate}}
+            <div class="publication-date">{{formatDate releaseDate}}</div>
+          {{/if}}
+        </div>
+
+        {{#if publisher}}
+          <div class="publication-venue">{{publisher}}</div>
+        {{/if}}
+
+        {{#if summary}}
+          <div class="publication-summary">{{{summary}}}</div>
+        {{/if}}
+      </div>
+      {{#unless @last}}<div class="separator"></div>{{/unless}}
+    {{/each}}
+  </div>
+</body>
+</html>
