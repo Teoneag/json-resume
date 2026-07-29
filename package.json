@@ -4,7 +4,7 @@
   "scripts": {
     "init": "resumed init",
     "start": "concurrently \"npm run server\" \"npm run client\"",
-    "server": "node server/index.js",
+    "server": "node --watch server/index.js",
     "client": "cd client && npm run dev",
     "postinstall": "cd client && npm install"
   },

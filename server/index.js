@@ -57,40 +57,49 @@ app.post('/render', async (req, res) => {
 app.post('/api/export-pdf', async (req, res) => {
     try {
         const themeName = req.query.theme;
+        const isQuick = req.query.quick === 'true' || themeName === 'publications';
         let resume = req.body;
+        let fileName;
 
-        // Increment version in resume.json
-        const currentVersionStr = resume.meta?.version || '0';
-        const currentVersion = parseInt(currentVersionStr);
-        const nextVersion = currentVersion + 1;
+        if (isQuick) {
+            fileName = themeName === 'publications' 
+                ? 'Teodor-Neagoe-Publications.pdf' 
+                : `Teodor-Neagoe-CV-Quick.pdf`;
+        } else {
+            // Increment version in resume.json
+            const currentVersionStr = resume.meta?.version || '0';
+            const currentVersion = parseInt(currentVersionStr);
+            const nextVersion = currentVersion + 1;
 
-        // Move current PDF to 'old' directory
-        const currentFileName = `Teodor-Neagoe-CV-1-page-v${currentVersionStr}.pdf`;
-        const currentPath = path.resolve('..', currentFileName);
-        const oldDirPath = path.resolve('..', 'old');
-        const archivePath = path.resolve(oldDirPath, currentFileName);
+            // Move current PDF to 'old' directory
+            const currentFileName = `Teodor-Neagoe-CV-1-page-v${currentVersionStr}.pdf`;
+            const currentPath = path.resolve('..', currentFileName);
+            const oldDirPath = path.resolve('..', 'old');
+            const archivePath = path.resolve(oldDirPath, currentFileName);
 
-        try {
-            await fs.access(currentPath);
-            await fs.mkdir(oldDirPath, { recursive: true });
-            await fs.rename(currentPath, archivePath);
-            console.log(`Archived ${currentFileName} to old/`);
-        } catch (err) {
-            // File doesn't exist or other error, ignore
+            try {
+                await fs.access(currentPath);
+                await fs.mkdir(oldDirPath, { recursive: true });
+                await fs.rename(currentPath, archivePath);
+                console.log(`Archived ${currentFileName} to old/`);
+            } catch (err) {
+                // File doesn't exist or other error, ignore
+            }
+
+            if (!resume.meta) resume.meta = {};
+            resume.meta.version = nextVersion.toString();
+            resume.meta.lastModified = new Date().toISOString();
+
+            // Save updated resume.json
+            await fs.writeFile(RESUME_PATH, JSON.stringify(resume, null, 2));
+
+            fileName = `Teodor-Neagoe-CV-1-page-v${nextVersion}.pdf`;
         }
-
-        if (!resume.meta) resume.meta = {};
-        resume.meta.version = nextVersion.toString();
-        resume.meta.lastModified = new Date().toISOString();
-
-        // Save updated resume.json
-        await fs.writeFile(RESUME_PATH, JSON.stringify(resume, null, 2));
 
         const html = await getRenderedHtml(resume, themeName);
         const theme = await import(`jsonresume-theme-${themeName}`);
         const pdfBuffer = await pdf(html, resume, theme);
 
-        const fileName = `Teodor-Neagoe-CV-1-page-v${nextVersion}.pdf`;
         const outputPath = path.resolve('..', fileName);
 
         await fs.writeFile(outputPath, Buffer.from(pdfBuffer));
@@ -98,7 +107,7 @@ app.post('/api/export-pdf', async (req, res) => {
 
         res.json({
             success: true,
-            version: nextVersion.toString(),
+            version: isQuick ? (resume.meta?.version || '1') : resume.meta.version,
             fileName,
             path: outputPath
         });

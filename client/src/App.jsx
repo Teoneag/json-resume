@@ -86,7 +86,7 @@ const EditorPanel = ({
 
 const PreviewPanel = ({
   themes, gridColumns, setGridColumns, currentTheme,
-  jsonContent, cardRefs, handleCardClick, handleDownload, downloading
+  jsonContent, cardRefs, handleCardClick, handleDownload, downloadingQuick, downloadingNormal
 }) => (
   <Panel defaultSize={50} minSize={25}>
     <Flex direction="column" h="100%" bg="white">
@@ -95,11 +95,23 @@ const PreviewPanel = ({
           <Button
             size="xs"
             variant="light"
-            onClick={handleDownload}
-            loading={downloading}
-            disabled={gridColumns !== 1}
+            color="teal"
+            onClick={() => handleDownload(true)}
+            loading={downloadingQuick}
+            disabled={gridColumns !== 1 || downloadingNormal}
+            mr="xs"
+            title={gridColumns !== 1 ? "Select a theme first to quick export" : "Quick export without bumping version or archiving"}
+          >
+            Quick Export
+          </Button>
+          <Button
+            size="xs"
+            variant="light"
+            onClick={() => handleDownload(false)}
+            loading={downloadingNormal}
+            disabled={gridColumns !== 1 || downloadingQuick}
             mr="sm"
-            title={gridColumns !== 1 ? "Select a theme first to export" : "Click to export as PDF to CV dir"}
+            title={gridColumns !== 1 ? "Select a theme first to export" : "Click to export as versioned PDF to CV dir"}
           >
             Export PDF
           </Button>
@@ -139,7 +151,8 @@ function App() {
   const [savedContent, setSavedContent] = useState(null);
   const [saving, setSaving] = useState(false);
   const [justSaved, setJustSaved] = useState(false);
-  const [downloading, setDownloading] = useState(false);
+  const [downloadingQuick, setDownloadingQuick] = useState(false);
+  const [downloadingNormal, setDownloadingNormal] = useState(false);
   const [gridColumns, setGridColumns] = useState(2);
   const [showDiff, setShowDiff] = useState(false);
   const cardRefs = useRef({});
@@ -201,11 +214,13 @@ function App() {
     }
   }, [jsonContent]);
 
-  const handleDownload = async () => {
+  const handleDownload = async (isQuick = false) => {
     if (!currentTheme) return;
-    setDownloading(true);
+    if (isQuick) setDownloadingQuick(true);
+    else setDownloadingNormal(true);
     try {
-      const response = await fetch(`/api/export-pdf?theme=${currentTheme}`, {
+      const url = `/api/export-pdf?theme=${currentTheme}${isQuick ? '&quick=true' : ''}`;
+      const response = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: jsonContent
@@ -215,19 +230,23 @@ function App() {
 
       const result = await response.json();
 
-      // Update local state with the new version
-      const parsed = JSON.parse(jsonContent);
-      parsed.meta.version = result.version;
-      const updated = JSON.stringify(parsed, null, 2);
-      setJsonContent(updated);
-      setSavedContent(updated);
-
-      alert(`Export successful!\nVersion bumped to ${result.version}\nSaved to: ${result.path}`);
+      if (!isQuick && currentTheme !== 'publications') {
+        // Update local state with the new version for versioned exports
+        const parsed = JSON.parse(jsonContent);
+        parsed.meta.version = result.version;
+        const updated = JSON.stringify(parsed, null, 2);
+        setJsonContent(updated);
+        setSavedContent(updated);
+        alert(`Export successful!\nVersion bumped to ${result.version}\nSaved to: ${result.path}`);
+      } else {
+        alert(`Quick Export successful!\nSaved to: ${result.path}`);
+      }
     } catch (error) {
       console.error('Download error:', error);
       alert('Failed to export PDF');
     } finally {
-      setDownloading(false);
+      setDownloadingQuick(false);
+      setDownloadingNormal(false);
     }
   };
 
@@ -285,7 +304,8 @@ function App() {
           cardRefs={cardRefs}
           handleCardClick={handleCardClick}
           handleDownload={handleDownload}
-          downloading={downloading}
+          downloadingQuick={downloadingQuick}
+          downloadingNormal={downloadingNormal}
         />
       </PanelGroup>
     </Box>
