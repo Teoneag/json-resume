@@ -145,6 +145,10 @@ a:hover {
   margin-bottom: 0;
 }
 
+.projects .title {
+  font-weight: normal;
+}
+
 .projectBlock {
   margin-bottom: 2px;
 }

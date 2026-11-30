@@ -8,7 +8,7 @@
     "email": "teodor.neagoe.climber@gmail.com",
     "phone": "+40 773 837 073",
     "url": "https://github.com/Teoneag",
-    "summary": "Software Engineer and MSc Quantum Information student with experience in production app development (Uber internship; Recollect CTO; YellowDocs Technical Co-Founder), robotics (RoboCup participant), and AI/quantum systems (honours research at TU Delft; Ekkie.ai founding-engineer)",
+    "summary": "Software Engineer and MSc Quantum Information student with experience in app development (Uber internship; Recollect CTO; YellowDocs Technical Co-Founder), robotics (RoboCup participant), AI(honours research; Ekkie.ai founding-engineer), and quantum (PushQuantum hackathon winner)",
     "location": {
       "city": "Delft",
       "region": "South Holland",
@@ -59,19 +59,6 @@
       "highlights": []
     },
     {
-      "name": "Ekkie.ai",
-      "location": "Roosendaal, Netherlands",
-      "position": "Founding Engineer (Part-time)",
-      "startDate": "2026-01-01",
-      "summary": "",
-      "url": "https://www.ekkie.ai",
-      "highlights": [
-        "Rebuilt the dispatcher (1 of the 3 products sold to customers) from 0 in Python within the first 2 weeks",
-        "Designed & built new labeler & dispatcher (2 of 3 products sold to customers) from 0 in Spring Boot Kotlin in 1 month",
-        "Tech stack: Kotlin (Spring Boot), Python (Microsoft Agent Framework), TypeScript (Next.js), Autotask, Topdesk, Azure suite (Graph, SQL, Blob)"
-      ]
-    },
-    {
       "name": "YellowDocs.com",
       "location": "Delft, Netherlands",
       "position": "Technical Co-Founder",
@@ -80,6 +67,20 @@
       "highlights": [
         "Secured 2 paying customers within the first 2 months (both interested in investing)",
         "Tech stack: Supabase, TypeScript (React + Vite). Developed both Web & mobile UI"
+      ]
+    },
+    {
+      "name": "Ekkie.ai",
+      "location": "Roosendaal, Netherlands",
+      "position": "Founding Engineer (Part-time)",
+      "startDate": "2026-01-01",
+      "endDate": "2026-07-01",
+      "summary": "",
+      "url": "https://www.ekkie.ai",
+      "highlights": [
+        "Rebuilt the dispatcher (1 of the 3 products sold to customers) from 0 in Python within the first 2 weeks",
+        "Designed & built new labeler & dispatcher (2 of 3 products sold to customers) from 0 in Spring Boot Kotlin in 1 month",
+        "Tech stack: Kotlin (Spring Boot), Python (Microsoft Agent Framework), TypeScript (Next.js), Autotask, Topdesk, Azure suite (Graph, SQL, Blob)"
       ]
     },
     {
@@ -133,8 +134,13 @@
   ],
   "projects": [
     {
-      "name": "CoinSky - Flutter Firebase crypto wallet",
-      "url": "https://github.com/Teoneag/CoinSky",
+      "name": "1st Place @ PushQuantum Hackathon - QAOA",
+      "url": "https://lnkd.in/p/eE-NfnXd",
+      "highlights": [],
+      "roles": []
+    },
+    {
+      "name": "<a href='https://github.com/Teoneag/CoinSky'>CoinSky</a> (crypto wallet) & <a href='https://github.com/Teoneag/Jarvis-2'>Jarvis</a> (assistant: Alexa, Todoist, Notion) - Flutter Firebase",
       "highlights": [],
       "roles": []
     },
@@ -148,12 +154,6 @@
     {
       "name": "Ultimate Tic-Tac-Toe in Assembly x86_64",
       "url": "https://github.com/Teoneag/Ultimate-Tic-Tac-Toe-Assembly",
-      "highlights": [],
-      "roles": []
-    },
-    {
-      "name": "Jarvis - Flutter Firebase Personal assistant (Alexa + Todoist + Notion)",
-      "url": "https://github.com/Teoneag/Jarvis-2",
       "highlights": [],
       "roles": []
     }
@@ -234,8 +234,8 @@
   "references": [],
   "meta": {
     "canonical": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/sample.resume.json",
-    "version": "31",
-    "lastModified": "2026-09-11T07:42:03.379Z",
+    "version": "32",
+    "lastModified": "2026-11-30T16:43:17.859Z",
     "theme": "jsonresume-theme-teon-parsable-1"
   }
 }

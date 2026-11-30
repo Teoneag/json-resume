@@ -153,31 +153,33 @@
     </div>
     <div class='sectionLine'></div>
     <div class='sectionContent'>
-      {{#each resume.projects}}
-      <div class='projectBlock'>
-        <div class='blockHeader'>
-          <span class='title'>
-            {{#if url}}<a href='{{url}}'><span class='normal-weight'>{{name}} <em>({{url}})</em></span></a>{{else}}{{name}}{{/if}}
-          </span>
-          {{#if startDate}}
-          <span class='date'>
-            {{formatDate startDate}} &mdash; {{#if endDate}}{{formatDate endDate}}{{else}}Present{{/if}}
-          </span>
+      <ul class='projectList'>
+        {{#each resume.projects}}
+        <li class='projectBlock'>
+          <div class='blockHeader'>
+            <span class='title'>
+              {{#if url}}<a href='{{url}}'>{{{name}}}</a>{{else}}{{{name}}}{{/if}}
+            </span>
+            {{#if startDate}}
+            <span class='date'>
+              {{formatDate startDate}} &mdash; {{#if endDate}}{{formatDate endDate}}{{else}}Present{{/if}}
+            </span>
+            {{/if}}
+          </div>
+          {{#if description}}
+          <div class='description'>{{description}}</div>
           {{/if}}
-        </div>
-        {{#if description}}
-        <div class='description'>{{description}}</div>
-        {{/if}}
-        {{#if highlights.length}}
-        <ul class='highlights'>
-          {{#each highlights}}
-          <li>{{.}}</li>
-          {{/each}}
-        </ul>
-        {{/if}}
-      </div>
-      {{#unless @last}}<div class='separator'></div>{{/unless}}
-      {{/each}}
+          {{#if highlights.length}}
+          <ul class='highlights'>
+            {{#each highlights}}
+            <li>{{.}}</li>
+            {{/each}}
+          </ul>
+          {{/if}}
+        </li>
+        {{#unless @last}}<div class='separator'></div>{{/unless}}
+        {{/each}}
+      </ul>
     </div>
   </div>
   {{/if}}
