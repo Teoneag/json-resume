@@ -234,8 +234,8 @@
   "references": [],
   "meta": {
     "canonical": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/sample.resume.json",
-    "version": "32",
-    "lastModified": "2026-11-30T16:43:17.859Z",
+    "version": "33",
+    "lastModified": "2026-12-05T13:24:50.768Z",
     "theme": "jsonresume-theme-teon-parsable-1"
   }
 }
